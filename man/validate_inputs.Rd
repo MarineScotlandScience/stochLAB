@@ -106,9 +106,9 @@ expresses the probability that a bird flying on a collision course with a
 turbine will take evading action to avoid collision.}
 
 \item{noct_act_pars}{A single row data frame with columns \code{mean} and \code{sd},
-The mean and standard deviation of the species nocturnal flight activity
-level, expressed as a proportion of daytime activity levels, and assumed to
-be Beta distributed.}
+the mean and standard deviation of the species nocturnal flight activity
+level, expressed as a proportion of daytime activity levels. Assumed to
+follow a \emph{tnorm-lw0} distribution.}
 
 \item{noct_activity}{A numeric value. The nocturnal flight activity level,
 expressed as a proportion of daytime activity levels (\eqn{f_night}).}

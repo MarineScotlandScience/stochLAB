@@ -148,5 +148,121 @@ test_that("stoch_crm without stochasticity is same as band_crm",{
 
 })
 
+test_that("stoch_crm permits nocturnal activity > 1", {
+  b_dens <- data.frame(
+    month = month.abb,
+    mean = rep(1.0, 12),
+    sd = rep(0, 12)
+  )
+  windavb <- data.frame(
+    month = month.abb,
+    pctg = rep(90, 12)
+  )
+  dwntm <- data.frame(
+    month = month.abb,
+    mean = rep(5, 12),
+    sd = rep(0, 12)
+  )
+
+  stoch_out <- stoch_crm(
+    model_options = c(1),
+    n_iter = 20,
+    flt_speed_pars = data.frame(mean = 13.1, sd = 0),
+    body_lt_pars = data.frame(mean = 0.85, sd = 0),
+    wing_span_pars = data.frame(mean = 1.01, sd = 0),
+    avoid_bsc_pars = data.frame(mean = 0.98, sd = 0),
+    noct_act_pars = data.frame(mean = 1.5, sd = 0.2),
+    prop_crh_pars = data.frame(mean = 0.05, sd = 0),
+    bird_dens_opt = "tnorm",
+    bird_dens_dt = b_dens,
+    flight_type = "flapping",
+    prop_upwind = 0.5,
+    n_blades = 3,
+    bld_pitch_pars = data.frame(mean = 15, sd = 0),
+    rtn_speed_pars = data.frame(mean = 15, sd = 0),
+    rtr_radius_pars = data.frame(mean = 120, sd = 0),
+    air_gap_pars = data.frame(mean = 30, sd = 0),
+    bld_width_pars = data.frame(mean = 5, sd = 0),
+    rtn_pitch_opt = "probDist",
+    trb_wind_avbl = windavb,
+    trb_downtime_pars = dwntm,
+    wf_n_trbs = 100,
+    wf_width = 52,
+    wf_latitude = 56.9,
+    tidal_offset = 2.5,
+    lrg_arr_corr = TRUE,
+    verbose = FALSE,
+    seed = 42,
+    out_format = "summaries",
+    out_sampled_pars = TRUE,
+    out_period = "months"
+  )
+
+  expect_false(anyNA(stoch_out$collisions$opt1$mean))
+  expect_false(anyNA(stoch_out$sampled_pars$noct_actv$mean))
+  expect_gt(stoch_out$sampled_pars$noct_actv$mean, 1)
+
+  stoch_det <- stoch_crm(
+    model_options = c(1),
+    n_iter = 5,
+    flt_speed_pars = data.frame(mean = 13.1, sd = 0),
+    body_lt_pars = data.frame(mean = 0.85, sd = 0),
+    wing_span_pars = data.frame(mean = 1.01, sd = 0),
+    avoid_bsc_pars = data.frame(mean = 0.98, sd = 0),
+    noct_act_pars = data.frame(mean = 1.5, sd = 0),
+    prop_crh_pars = data.frame(mean = 0.05, sd = 0),
+    bird_dens_opt = "tnorm",
+    bird_dens_dt = b_dens,
+    flight_type = "flapping",
+    prop_upwind = 0.5,
+    n_blades = 3,
+    bld_pitch_pars = data.frame(mean = 15, sd = 0),
+    rtn_speed_pars = data.frame(mean = 15, sd = 0),
+    rtr_radius_pars = data.frame(mean = 120, sd = 0),
+    air_gap_pars = data.frame(mean = 30, sd = 0),
+    bld_width_pars = data.frame(mean = 5, sd = 0),
+    rtn_pitch_opt = "probDist",
+    trb_wind_avbl = windavb,
+    trb_downtime_pars = dwntm,
+    wf_n_trbs = 100,
+    wf_width = 52,
+    wf_latitude = 56.9,
+    tidal_offset = 2.5,
+    lrg_arr_corr = TRUE,
+    verbose = FALSE,
+    seed = 42,
+    out_format = "summaries",
+    out_sampled_pars = TRUE,
+    out_period = "months"
+  )
+
+  band_det <- band_crm(
+    model_options = c(1),
+    flight_speed = 13.1,
+    body_lt = 0.85,
+    wing_span = 1.01,
+    flight_type = "flapping",
+    avoid_rt_basic = 0.98,
+    noct_activity = 1.5,
+    prop_crh_surv = 0.05,
+    dens_month = data.frame(month = month.abb, dens = rep(1.0, 12)),
+    prop_upwind = 0.5,
+    rotor_speed = 15,
+    rotor_radius = 120,
+    blade_width = 5,
+    blade_pitch = 15 * pi / 180,
+    n_blades = 3,
+    hub_height = 150,
+    n_turbines = 100,
+    turb_oper_month = data.frame(month = month.abb, prop_oper = stoch_det$sampled_pars$prop_oper_mth$mean),
+    wf_width = 52,
+    wf_latitude = 56.9,
+    tidal_offset = 2.5,
+    lrg_arr_corr = TRUE
+  )
+
+  expect_equal(as.numeric(stoch_det$collisions$opt1$mean), band_det$opt1)
+})
+
 
 

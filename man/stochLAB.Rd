@@ -76,10 +76,10 @@ some cases.
 
 \code{stoch_crm()} extends the use of bounded probability distributions to all model
 parameters. Strictly positive features (e.g. bird densities, body length,
-turbine downtime, etc.) are sampled from Truncated Normal distributions, while
-features constrained between 0 and 1 (e.g. nocturnal activity, proportion
-of flights at collision risk height, etc) are assumed to follow Beta
-distributions.
+nocturnal activity, turbine downtime, etc.) are sampled from Truncated Normal
+distributions, while features constrained between 0 and 1 (e.g. avoidance
+rates, proportion of flights at collision risk height) are assumed to follow
+Beta distributions.
 
 In addition, new functionality has been incorporated to allow the use of bird
 density resamples (e.g. bootstrap samples) or quantile estimates from density

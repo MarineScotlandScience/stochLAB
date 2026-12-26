@@ -73,3 +73,45 @@ test_that("band_crm() equates to Band spreadheet outputs in sheet 2", {
   expect_equal(out_case2$opt3, band_spreadsheet_dt_2$collisions_opt3,
                tolerance = 1e-7)
 })
+
+test_that("band_crm() permits nocturnal activity > 1", {
+  noct_gt1 <- 1.5
+  out_noct_gt1 <- band_crm(
+    model_options = c('1', '2', '3'),
+    flight_speed = band_spreadsheet_dt$flight_speed,
+    body_lt = band_spreadsheet_dt$body_length,
+    wing_span = band_spreadsheet_dt$wing_span,
+    flight_type = band_spreadsheet_dt$flight_type,
+    avoid_rt_basic = band_spreadsheet_dt$avoid_rate,
+    avoid_rt_ext = band_spreadsheet_dt$avoid_rate_ext,
+    noct_activity = noct_gt1,
+    prop_crh_surv = band_spreadsheet_dt$prop_crh_surv,
+    dens_month = band_spreadsheet_dt$bird_dens_df,
+    prop_upwind = band_spreadsheet_dt$prop_upwd,
+    gen_fhd = band_spreadsheet_dt$fhd,
+    rotor_speed = band_spreadsheet_dt$rotor_speed,
+    rotor_radius = band_spreadsheet_dt$rotor_radius,
+    blade_width = band_spreadsheet_dt$blade_width,
+    blade_pitch = band_spreadsheet_dt$blade_pitch,
+    n_blades = band_spreadsheet_dt$n_blades,
+    hub_height = band_spreadsheet_dt$hub_ht,
+    chord_prof = chord_prof_5MW,
+    n_turbines = band_spreadsheet_dt$n_turbines,
+    wf_width = band_spreadsheet_dt$wf_width,
+    wf_latitude = band_spreadsheet_dt$wf_latitude,
+    turb_oper_month = band_spreadsheet_dt$prop_oper_df,
+    tidal_offset = band_spreadsheet_dt$tid_offset,
+    lrg_arr_corr = band_spreadsheet_dt$lrg_arr_corr,
+    xinc = 0.05,
+    yinc = 0.05
+  )
+
+  daynight <- Day_Length(band_spreadsheet_dt$wf_latitude)
+  scale_fct <- (daynight$Day + noct_gt1 * daynight$Night) /
+    (daynight$Day + band_spreadsheet_dt$noct_activity * daynight$Night)
+
+  expect_equal(out_noct_gt1$opt1, band_spreadsheet_dt$collisions_opt1 * scale_fct)
+  expect_equal(out_noct_gt1$opt2, band_spreadsheet_dt$collisions_opt2 * scale_fct)
+  expect_equal(out_noct_gt1$opt3, band_spreadsheet_dt$collisions_opt3 * scale_fct,
+               tolerance = 1e-7)
+})

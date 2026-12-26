@@ -25,9 +25,9 @@
 #'   turbine will take evading action to avoid collision, and it is assumed to
 #'   follow a Beta distribution.
 #' @param noct_act_pars A single row data frame with columns `mean` and `sd`,
-#'   The mean and standard deviation of the species nocturnal flight activity
-#'   level, expressed as a proportion of daytime activity levels, and assumed to
-#'   be Beta distributed.
+#'   the mean and standard deviation of the species nocturnal flight activity
+#'   level, expressed as a proportion of daytime activity levels. Assumed to
+#'   follow a *tnorm-lw0* distribution.
 #' @param prop_crh_pars Required only for model Option 1, a single row data
 #'   frame with columns `mean` and `sd`. The mean and standard deviation of the
 #'   proportion of flights at collision risk height derived from site survey,
