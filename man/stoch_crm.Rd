@@ -75,9 +75,9 @@ turbine will take evading action to avoid collision, and it is assumed to
 follow a Beta distribution.}
 
 \item{noct_act_pars}{A single row data frame with columns \code{mean} and \code{sd},
-The mean and standard deviation of the species nocturnal flight activity
-level, expressed as a proportion of daytime activity levels, and assumed to
-be Beta distributed.}
+the mean and standard deviation of the species nocturnal flight activity
+level, expressed as a proportion of daytime activity levels. Assumed to
+follow a \emph{tnorm-lw0} distribution.}
 
 \item{prop_crh_pars}{Required only for model Option 1, a single row data
 frame with columns \code{mean} and \code{sd}. The mean and standard deviation of the

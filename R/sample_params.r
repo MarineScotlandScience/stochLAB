@@ -117,7 +117,7 @@ sample_parameters <- function(model_options,
     "flt_speed",   'rtnorm',  flt_speed_pars$mean,   flt_speed_pars$sd,    0,
     "body_lt",     'rtnorm',  body_lt_pars$mean,     body_lt_pars$sd,      0,
     "wing_span",   'rtnorm',  wing_span_pars$mean,   wing_span_pars$sd,    0,
-    "noct_actv",   'rbeta',   noct_act_pars$mean,    noct_act_pars$sd,     NA,
+    "noct_actv",   'rtnorm',  noct_act_pars$mean,    noct_act_pars$sd,     0,
     "rtr_radius",  'rtnorm',   rtr_radius_pars$mean,  rtr_radius_pars$sd,  0, # changed from Norm to 0-bounded tNorm because parameter must be > 0
     "air_gap",     'rtnorm',   air_gap_pars$mean,     air_gap_pars$sd,     0, # idem
     "bld_width",   'rtnorm',   bld_width_pars$mean,   bld_width_pars$sd,   0  # idem

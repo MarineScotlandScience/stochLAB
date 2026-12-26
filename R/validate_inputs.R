@@ -125,7 +125,7 @@ validate_inputs <- function(model_options,
     if(!is.null(wing_span)) val_constant(wing_span, 0)
     if(!is.null(avoid_rt_basic)) val_constant(avoid_rt_basic, 0, 1)
     if(!is.null(avoid_rt_ext)) val_constant(avoid_rt_ext, 0, 1)
-    if(!is.null(noct_activity)) val_constant(noct_activity, 0, 1)
+    if(!is.null(noct_activity)) val_constant(noct_activity, 0)
     if(!is.null(rotor_speed)) val_constant(rotor_speed, 0)
     if(!is.null(rotor_radius)) val_constant(rotor_radius, 0)
     if(!is.null(blade_width)) val_constant(blade_width, 0)
@@ -173,7 +173,12 @@ validate_inputs <- function(model_options,
     if(!is.null(wing_span_pars)) val_pars_df(wing_span_pars)
     if(!is.null(avoid_bsc_pars)) val_pars_df(avoid_bsc_pars)
     if(!is.null(avoid_ext_pars)) val_pars_df(avoid_ext_pars)
-    if(!is.null(noct_act_pars)) val_pars_df(noct_act_pars)
+    if(!is.null(noct_act_pars)){
+      val_pars_df(noct_act_pars)
+      if(any(noct_act_pars$mean < 0)){
+        rlang::abort("`noct_act_pars` mean value must be >= 0.")
+      }
+    }
     if(!is.null(prop_crh_pars)) val_pars_df(prop_crh_pars)
 
     ## Others
